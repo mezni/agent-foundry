@@ -1,0 +1,5 @@
+# OpenCode session directory
+.opencode/
+
+# Spec Kit project files
+.specify/
