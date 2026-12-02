@@ -66,7 +66,12 @@ Describe this user journey in plain language: As a user, I want to configure age
 2. **Given** the settings page is displayed, **When** the user toggles enabled/disabled switches for memory or retrieval, **Then** the UI state updates accordingly and the agent's behavior changes.
 3. **Given** the user clears all configuration fields and clicks "Reset", **Then** the agent settings revert to default values and a confirmation message is displayed.
 
-### Edge Cases
+#
+- Rapid dashboard navigation clicks debounced, one at a time without errors (Q3 clarified per user clarification)
+- Network latency during agent creation shows loading spinner and disables primary action until completion or meaningful error (Q3 clarified per user clarification)
+- Expired session access redirects to login with "session expired" notice and clears stale state (Q3 clarified per user clarification)
+- Theme/color contrast fallback to default light theme with warning logged for accessibility review when selected theme lacks WCAG 2.1 AA compliance (Q3 clarified per user clarification)
+## Edge Cases
 
 <!--
   ACTION REQUIRED: The content in this section represents placeholders.
@@ -96,13 +101,18 @@ Describe this user journey in plain language: As a user, I want to configure age
 *Example of marking unclear requirements:*
 
 - **FR-006**: System MUST authenticate users via email/password authentication
-- **FR-007**: System MUST retain user data for 30 days
+- **FR-007**: System MUST retain user preferences (theme, layout, dashboard configuration) for 30 days per FR-007 Q2 clarification; agent configurations and data follow the same 30-day retention boundary per constitution Principle IV immutable snapshot semantics
 
 ### Key Entities *(include if feature involves data)*
 
 - **User**: Represents the authenticated individual interacting with the Agent Foundry platform; has preferences, session state, and ownership of created agents.
 - **Agent**: Represents a configured AI agent with a role, goal, model binding, and associated tools; owned by a User and tracked through its lifecycle (draft → approved → active).
 
+
+- **Uniqueness Rules**: Email is unique per User; Agent IDs must be UUIDv4; DashboardConfiguration has one per User session (Q1 clarified per user clarification)
+
+
+- **Lifecycle/State Transitions**: Agent: active→deprecated→retired per constitution Principle IV; DashboardConfiguration: active→expired after 30-day retention per FR-007 clarified per user clarification Q2; both retain resolvability for existing snapshots per constitution Principle IV
 ## Success Criteria *(mandatory)*
 
 <!--
@@ -112,7 +122,7 @@ Describe this user journey in plain language: As a user, I want to configure age
 
 ### Measurable Outcomes
 
-- **SC-001**: Users can complete the agent creation workflow in under 5 minutes from dashboard entry to agent visibility.
+- **SC-001**: Users can complete the agent creation workflow in under 5 minutes from dashboard entry to agent visibility (quickstart Scenario 2 timing benchmark; actual creation workflow includes Steps 1-4 of the agent creation wizard per P2 user story). from dashboard entry to agent visibility.
 - **SC-002**: The dashboard interface renders correctly and is navigable on mobile (375px), tablet (768px), and desktop (1440px) viewports without horizontal scrolling or broken layouts.
 - **SC-003**: 90% of users rate the dashboard usability as "positive" or above in post-onboarding surveys.
 - **SC-004**: Accessibility audit passes WCAG 2.1 AA compliance for all dashboard and creation flow pages (no critical or serious violations).
@@ -127,6 +137,23 @@ Describe this user journey in plain language: As a user, I want to configure age
 
 - Users have stable internet connectivity sufficient for web-based UI interaction (reasonable default for enterprise/office environments).
 - Mobile support is included in the v1 scope; the interface must function on screen widths of 375px and above.
-- The platform's existing authentication system (based on agentfoundry.io/v1 metadata.owner and profile) will be reused for user session management.
+- The platform's existing authentication system (based on agentfoundry.io/v1 metadata.owner and profile) will be reused for user session management. Preference persistence is governed by FR-005 (localStorage retention per 30-day retention per FR-007 Q2 clarification).
 - The dashboard and creation flows will be built using standard web technologies (HTML/CSS/JS) without requiring framework-specific dependencies for the initial prototype.
 - Design assets and branding guidelines are available from the project design system (system-design.md color tokens, spacing, typography).
+
+
+## Clarifications
+
+**Purpose**: Record all clarification questions and answers
+
+**Created**: 2026-12-03
+
+---
+
+### Session 2026-12-03
+
+- Q: What identity and uniqueness rules should govern User, Agent, and DashboardConfiguration entities? → A: Email is unique per User; Agent IDs must be UUIDv4; DashboardConfiguration has one per User session
+- Q: What lifecycle state transitions should apply to Agents and DashboardConfiguration per constitution Principle IV? → A: Agent: active→deprecated→retired; DashboardConfiguration: active→expired (30-day retention per FR-007); both retain resolvability for snapshots
+- Q: Which edge case scenarios should be documented and tested for the Frontend & UX feature? → A: Rapid dashboard navigation clicks, network latency during agent creation, expired session handling, theme contrast fallback per research.md edge cases
+
+---
