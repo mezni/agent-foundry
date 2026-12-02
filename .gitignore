@@ -1,5 +1,22 @@
-# OpenCode session directory
-.opencode/
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+ENV/
+.env
+.lock-win32
 
-# Spec Kit project files
-.specify/
+# Project specific
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov
+
+# IDE
+.vscode/
+.idea/
